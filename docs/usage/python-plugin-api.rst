@@ -6,6 +6,16 @@ as well as a number of extensions to the python API.
 The API extensions are accessible no matter if the traditional ``:python`` interface or the new mechanism is used,
 as discussed on :doc:`remote-plugins`.
 
+Evaluating Python expressions in Neovim
+---------------------------------------
+
+With the Python 3 provider set up, type ``:py3= 6 * 7`` in Neovim to display
+``42``. The ``=`` tells the provider to evaluate an expression and print its
+value. ``:py= 6 * 7`` and ``:python3 =6 * 7`` do the same thing.
+
+For statements, omit the ``=``. For example, ``:py3 print(6 * 7)`` also
+displays ``42``.
+
 Nvim API methods: ``vim.api``
 -----------------------------
 
