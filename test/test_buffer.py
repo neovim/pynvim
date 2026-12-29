@@ -1,4 +1,5 @@
 import os
+from unittest.mock import patch
 
 import pytest
 
@@ -7,6 +8,27 @@ from pynvim.api import Nvim, NvimError
 
 def test_repr(vim: Nvim) -> None:
     assert repr(vim.current.buffer) == "<Buffer(handle=1)>"
+
+
+def test_truth_does_not_request_line_count(vim: Nvim) -> None:
+    buf = vim.current.buffer
+    with patch.object(vim, 'request', wraps=vim.request) as request:
+        assert (buf or None) is buf
+        request.assert_not_called()
+        assert len(buf) == 1
+        request.assert_called_once_with('nvim_buf_line_count', buf)
+
+
+def test_truth_after_unload_and_wipeout(vim: Nvim) -> None:
+    vim.command('new')
+    buf = vim.current.buffer
+    vim.command('bunload!')
+    assert len(buf) == 0
+    assert buf
+
+    vim.command('bwipeout! %d' % buf.number)
+    assert not buf.valid
+    assert buf
 
 
 def test_get_length(vim: Nvim) -> None:

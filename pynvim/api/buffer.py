@@ -51,6 +51,10 @@ class Buffer(Remote):
         """Initialize from Nvim and code_data immutable object."""
         super().__init__(session, code_data)
 
+    def __bool__(self) -> bool:
+        """Return True without querying Nvim for a line count via __len__."""
+        return True
+
     def __len__(self) -> int:
         """Return the number of lines contained in a Buffer."""
         return self.request('nvim_buf_line_count')

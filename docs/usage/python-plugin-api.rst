@@ -37,6 +37,17 @@ to instead send a msgpack notification. Nvim will execute the API method the
 same way, but python will not wait for it to finish, so the return value is
 unavailable.
 
+Buffer truth tests
+------------------
+
+A ``Buffer`` object is always truthy, even after its buffer is unloaded or
+wiped out. Expressions such as ``buf or fallback`` evaluate the object locally.
+Previously, testing its truth value requested the line count from Nvim,
+which could fail on a worker thread or after a wipeout.
+
+Use ``buf.valid`` to check whether the buffer still exists and ``len(buf)``
+to request its line count. Both operations make an RPC call.
+
 Vimscript functions: ``vim.funcs``
 ----------------------------------
 
